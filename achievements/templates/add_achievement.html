@@ -27,32 +27,38 @@
                                 <span style="color: #ef4444;">*</span>
                             {% endif %}
                         </label>
+                        
                         {% if field.name == 'description' %}
                             <textarea name="{{ field.name }}" id="{{ field.id_for_label }}" 
                                 class="form-control bg-transparent text-light" 
                                 style="background: rgba(255,255,255,0.04) !important; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 0.75rem 1rem; color: #e2e8f0 !important; min-height: 120px; transition: border-color 0.3s ease;"
                                 placeholder="Describe your achievement...">{{ field.value|default:'' }}</textarea>
+                        
                         {% elif field.name == 'category' %}
                             <select name="{{ field.name }}" id="{{ field.id_for_label }}" 
                                 class="form-select bg-transparent text-light" 
-                                style="background: rgba(255,255,255,0.04) !important; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 0.75rem 1rem; color: #e2e8f0 !important; cursor: pointer; transition: border-color 0.3s ease;">
+                                style="background: rgba(255,255,255,0.04) !important; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 0.75rem 1rem; color: #e2e8f0 !important; cursor: pointer; transition: border-color 0.3s ease; width: 100%;">
+                                <option value="" style="background: #1e293b; color: #94a3b8;">Select a category...</option>
                                 {% for choice in field.field.choices %}
-                                    <option value="{{ choice.0 }}" {% if choice.0 == field.value %}selected{% endif %} style="background: #1e293b; color: #e2e8f0;">
+                                    <option value="{{ choice.0 }}" {% if choice.0 == field.value %}selected{% endif %} style="background: #1e293b; color: #e2e8f0; padding: 0.5rem;">
                                         {{ choice.1 }}
                                     </option>
                                 {% endfor %}
                             </select>
+                        
                         {% elif field.name == 'achievement_date' %}
                             <input type="date" name="{{ field.name }}" id="{{ field.id_for_label }}" 
                                 class="form-control bg-transparent text-light" 
                                 style="background: rgba(255,255,255,0.04) !important; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 0.75rem 1rem; color: #e2e8f0 !important; transition: border-color 0.3s ease;"
-                                value="{{ field.value|date:'Y-m-d'|default:'' }}">
+                                value="{% if field.value %}{{ field.value|date:'Y-m-d' }}{% endif %}">
+                        
                         {% else %}
                             <input type="text" name="{{ field.name }}" id="{{ field.id_for_label }}" 
                                 class="form-control bg-transparent text-light" 
                                 style="background: rgba(255,255,255,0.04) !important; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 0.75rem 1rem; color: #e2e8f0 !important; transition: border-color 0.3s ease;"
                                 value="{{ field.value|default:'' }}" placeholder="Enter {{ field.label|lower }}...">
                         {% endif %}
+                        
                         {% if field.errors %}
                             <div class="text-danger mt-2 small">
                                 {% for error in field.errors %}
@@ -101,11 +107,16 @@
 .form-select option {
     background-color: #1e293b !important;
     color: #e2e8f0 !important;
+    padding: 0.5rem !important;
+}
+
+.form-select option:hover {
+    background: #334155 !important;
 }
 
 /* Placeholder text color */
 .form-control::placeholder {
-    color: #eff2f6 !important;
+    color: #94a3b8 !important;
     opacity: 0.7;
 }
 
