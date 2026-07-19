@@ -1,0 +1,182 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h1 class="text-center mb-5" style="color: #ffffff; font-weight: 800; letter-spacing: -1px; text-shadow: 0 2px 20px rgba(0,0,0,0.3);">
+        <span style="background: linear-gradient(135deg, #4ade80, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+            <i class="fas fa-clock me-3"></i>Achievement Timeline
+        </span>
+    </h1>
+
+    {% for year, achievements in timeline_data.items %}
+
+    <div class="card shadow-sm mb-5 border-0" style="background: rgba(255,255,255,0.06); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; overflow: hidden; transition: all 0.3s ease;">
+
+        <div class="card-header border-0" style="background: linear-gradient(135deg, rgba(74, 222, 128, 0.15), rgba(59, 130, 246, 0.08)); padding: 1.2rem 2rem;">
+            <h3 class="mb-0" style="color: #ffffff; font-weight: 700; letter-spacing: -0.5px;">
+                <i class="fas fa-calendar-alt me-2" style="color: #4ade80;"></i>{{ year }}
+                <span class="badge rounded-pill ms-3" style="background: rgba(74, 222, 128, 0.2); color: #86efac; font-size: 0.8rem; font-weight: 600;">
+                    <i class="fas fa-trophy me-1"></i>{{ achievements|length }} achievement{% if achievements|length > 1 %}s{% endif %}
+                </span>
+            </h3>
+        </div>
+
+        <div class="card-body p-4">
+
+            {% for achievement in achievements %}
+
+            <div class="timeline-item border-start border-4 ps-4 mb-4 pb-4" style="border-color: #4ade80 !important; position: relative; transition: all 0.3s ease;">
+
+                <!-- Timeline dot -->
+                <div style="position: absolute; left: -9px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, #4ade80, #22c55e); border: 2px solid rgba(255,255,255,0.2); box-shadow: 0 0 20px rgba(74, 222, 128, 0.3);"></div>
+
+                <div class="d-flex justify-content-between align-items-start flex-wrap">
+                    <h5 style="color: #ffffff; font-weight: 600; font-size: 1.15rem; text-shadow: 0 1px 8px rgba(0,0,0,0.2);">
+                        {{ achievement.title }}
+                    </h5>
+                    <span class="badge rounded-pill px-3 py-2" style="background: rgba(59, 130, 246, 0.2); color: #93c5fd; font-weight: 600; font-size: 0.7rem; border: 1px solid rgba(59, 130, 246, 0.15);">
+                        {{ achievement.category }}
+                    </span>
+                </div>
+
+                <p style="color: #e2e8f0; font-size: 0.95rem; line-height: 1.6; margin-top: 0.5rem; font-weight: 400;">
+                    {{ achievement.description }}
+                </p>
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap mt-2">
+                    <small style="color: #94a3b8 !important; font-weight: 400;">
+                        <i class="far fa-calendar-alt me-1"></i>{{ achievement.achievement_date }}
+                    </small>
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'edit_achievement' achievement.id %}" class="btn btn-sm rounded-pill px-3" style="background: rgba(251, 191, 36, 0.15); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.15); font-weight: 600; transition: all 0.3s ease;">
+                            <i class="fas fa-edit me-1"></i>Edit
+                        </a>
+                        <a href="{% url 'delete_achievement' achievement.id %}" class="btn btn-sm rounded-pill px-3" style="background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.15); font-weight: 600; transition: all 0.3s ease;">
+                            <i class="fas fa-trash-alt me-1"></i>Delete
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="text-center py-5" style="background: rgba(255,255,255,0.05); border-radius: 24px; border: 2px dashed rgba(255,255,255,0.08);">
+        <i class="fas fa-clock" style="font-size: 3.5rem; color: #64748b !important;"></i>
+        <h4 class="mt-3" style="color: #e2e8f0; font-weight: 600;">No achievements yet</h4>
+        <p style="color: #94a3b8 !important; font-weight: 400;">Start logging your wins to build your timeline!</p>
+        <a href="{% url 'add_achievement' %}" class="btn btn-success rounded-pill px-4 mt-2" style="background: linear-gradient(135deg, #4ade80, #22c55e); border: none; font-weight: 700; box-shadow: 0 8px 24px rgba(74, 222, 128, 0.3);">
+            <i class="fas fa-plus-circle me-2"></i>Add Achievement
+        </a>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<style>
+/* Timeline item hover effect */
+.timeline-item:hover {
+    background: rgba(255,255,255,0.04);
+    border-radius: 12px;
+    padding-left: 20px !important;
+    padding-right: 12px !important;
+    margin-left: -4px !important;
+    border-color: #86efac !important;
+    transition: all 0.3s ease;
+}
+
+.timeline-item:hover .btn {
+    transform: translateY(-1px);
+}
+
+/* Card hover effect */
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.4) !important;
+    background: rgba(255,255,255,0.09) !important;
+}
+
+/* Edit button hover */
+.btn[style*="rgba(251, 191, 36, 0.15)"]:hover {
+    background: rgba(251, 191, 36, 0.3) !important;
+    border-color: rgba(251, 191, 36, 0.3) !important;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+}
+
+/* Delete button hover */
+.btn[style*="rgba(239, 68, 68, 0.15)"]:hover {
+    background: rgba(239, 68, 68, 0.3) !important;
+    border-color: rgba(239, 68, 68, 0.3) !important;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+}
+
+/* Timeline dot pulse animation */
+@keyframes pulse-dot {
+    0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(74, 222, 128, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+}
+
+.timeline-item:first-child div[style*="position: absolute"] {
+    animation: pulse-dot 2s infinite;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .card-header {
+        padding: 1rem 1.25rem !important;
+    }
+    .card-header h3 {
+        font-size: 1.3rem !important;
+    }
+    .card-body {
+        padding: 1.25rem !important;
+    }
+    .timeline-item {
+        padding-left: 16px !important;
+        margin-bottom: 1.5rem !important;
+    }
+    .timeline-item h5 {
+        font-size: 1rem !important;
+    }
+    .d-flex.justify-content-between.align-items-start.flex-wrap {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .d-flex.justify-content-between.align-items-center.flex-wrap {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: flex-start !important;
+    }
+    .badge {
+        font-size: 0.65rem !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+    .btn {
+        font-size: 0.8rem !important;
+        padding: 0.3rem 0.8rem !important;
+    }
+    h1 {
+        font-size: 1.8rem !important;
+    }
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow" style="background: rgba(255,255,255,0.08); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px;">
+
+        <div class="card-header" style="background: linear-gradient(135deg, rgba(239, 68, 68, 0.25), rgba(220, 38, 38, 0.1)) !important; border-bottom: 1px solid rgba(255,255,255,0.05); border-radius: 20px 20px 0 0 !important;">
+
+            <h3 style="color: #ffffff; font-weight: 700; letter-spacing: -0.5px; text-shadow: 0 2px 12px rgba(0,0,0,0.2);">
+                <i class="fas fa-trash-alt me-2" style="color: #f87171;"></i>Delete Achievement
+            </h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <p style="color: #e2e8f0; font-size: 1.1rem; font-weight: 400;">
+
+                Are you sure you want to delete
+
+                <strong style="color: #fca5a5; font-weight: 700; font-size: 1.15rem;">
+                    "{{ achievement.title }}"
+                </strong>
+
+                ?
+
+            </p>
+
+            <div style="background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.15); border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.5rem;">
+                <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 0;">
+                    <i class="fas fa-exclamation-triangle me-2" style="color: #f87171;"></i>
+                    This action cannot be undone. All data associated with this achievement will be permanently removed.
+                </p>
+            </div>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="btn btn-danger" style="background: linear-gradient(135deg, #ef4444, #dc2626); border: none; font-weight: 700; padding: 0.6rem 2rem; border-radius: 40px; box-shadow: 0 8px 24px rgba(239, 68, 68, 0.25); transition: all 0.3s ease;">
+
+                    <i class="fas fa-trash-alt me-2"></i>Delete
+
+                </button>
+
+                <a
+                    href="{% url 'achievement_list' %}"
+                    class="btn" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); color: #94a3b8; font-weight: 600; padding: 0.6rem 2rem; border-radius: 40px; transition: all 0.3s ease;">
+
+                    <i class="fas fa-times me-2"></i>Cancel
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+/* Card hover effect */
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Delete button hover */
+.btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(239, 68, 68, 0.35) !important;
+}
+
+/* Cancel button hover */
+.btn[style*="background: rgba(255,255,255,0.08)"]:hover {
+    background: rgba(255,255,255,0.15) !important;
+    border-color: rgba(255,255,255,0.25) !important;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .card-body {
+        padding: 1.25rem !important;
+    }
+    .card-header h3 {
+        font-size: 1.3rem !important;
+    }
+    .btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+    .btn:last-child {
+        margin-bottom: 0;
+    }
+}
+</style>
+
+{% endblock %}
